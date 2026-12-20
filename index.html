@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06224a">
-<title>Logowanie — KITKE 2.0</title>
+<title>Logowanie — KITKE 4.0</title>
 <style>
 :root{--a:#0a6cff;--b:#00c2ff;--d:#06224a;--g:linear-gradient(135deg,var(--a),var(--b))}
 :root[data-p=niebieski]{--a:#0a6cff;--b:#00c2ff;--d:#06224a}
@@ -57,9 +57,9 @@ button.go:disabled{opacity:.7;cursor:wait}
 <div class="o o1"></div><div class="o o2"></div><div class="o o3"></div>
 <div class="wrap">
  <div class="head">
-  <img src="nowe_g-removebg-preview.png" alt="Godło Okręgu Sądeckiego">
-  <h2>Zespół Szkół PRO imienia Kitkusława I w Starym Sączu</h2>
-  <span class="sys">System Dzienników „KITKE 2.0”</span>
+  <img src="spro.png" alt="Logo Szkoły PRO">
+  <h2>Zespół Szkół PRO imienia Kitkusława  w Starym Sączu</h2>
+  <span class="sys">System Dzienników „KITKE 4.0”</span>
  </div>
 
  <div class="card" id="card">
@@ -75,7 +75,7 @@ button.go:disabled{opacity:.7;cursor:wait}
  </div>
 
  <div class="foot">Administratorem systemu jest Psiepauch Krewedkowski<br>
- <a href="szkola.html">← Strona szkoły</a> · Wersja KITKE 2.0</div>
+ <a href="szkola.html">← Strona szkoły</a> · Wersja KITKE 4.0</div>
 </div>
 
 <script>
@@ -85,9 +85,9 @@ button.go:disabled{opacity:.7;cursor:wait}
 //   crypto.subtle.digest("SHA-256",new TextEncoder().encode("kitke2|LOGIN|HASŁO")).then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")))
 var KONTA=[
  {login:"kitkisan141",hash:"85a92c30fe7fff8a68f9d8519ab3e453b10f330a0057d8213f5397e810d5225d",
-  imie:"Kitkisana Lulusiowata",rola:"uczen",opis:"Uczennica · klasa 2 PLO"},
+  imie:"Kitkisana Lulusiowata",rola:"uczen",opis:"Uczennica · klasa 1 MT"},
  {login:"admin",hash:"19c9552775fb4b90dbef6c989be141272961741657568e662cbb926b2bb7f8fe",
-  imie:"prof. Psiepauch Krewedkowski",rola:"dyrektor",opis:"Dyrektor ZSK · administrator systemu"}
+  imie:"Psiepauch Krewedkowski",rola:"dyrektor",opis:"Dyrektor ZSK · administrator systemu"}
 ];
 var CEL="startowa.html"; // strona po zalogowaniu
 // =====================
