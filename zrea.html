@@ -1,104 +1,144 @@
-
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lekcje zrealizowane</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
-    :root { --ink:#18243a; --muted:#667085; --line:#e7ebf2; --surface:#fff; --background:#f4f7fb; --accent:#3159d7; --accent-dark:#2447b3; }
-    * { box-sizing:border-box; }
-    body { min-width:320px; margin:0; color:var(--ink); background:radial-gradient(circle at 86% -10%,#dce8ff 0,transparent 31rem),var(--background); font-family:"DM Sans",Arial,sans-serif; }
-    .page-shell { width:min(1180px,calc(100% - 40px)); margin:0 auto; padding:56px 0 30px; }
-    .hero { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:10px 4px 34px; }
-    .eyebrow { margin:0 0 9px; color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    h1,h2 { font-family:Manrope,Arial,sans-serif; } h1 { margin:0; font-size:clamp(2rem,4vw,3.25rem); letter-spacing:-.055em; line-height:1.08; }
-    .intro { margin:12px 0 0; color:var(--muted); font-size:1.05rem; }
-    .lesson-count { min-width:96px; padding:13px 18px; border:1px solid #dfe7fb; border-radius:14px; background:rgba(255,255,255,.75); text-align:center; }
-    .lesson-count span { display:block; color:var(--muted); font-size:.75rem; font-weight:600; }.lesson-count strong { display:block; margin-top:2px; color:var(--accent); font-size:1.45rem; }
-    .content-card { overflow:hidden; border:1px solid rgba(219,225,236,.95); border-radius:22px; background:var(--surface); box-shadow:0 16px 45px rgba(36,59,112,.09); }
-    .section-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:25px 28px; border-bottom:1px solid var(--line); }
-    h2 { margin:0; font-size:1.2rem; letter-spacing:-.03em; }.section-heading p { margin:5px 0 0; color:var(--muted); font-size:.9rem; }
-    .button { display:inline-flex; align-items:center; gap:9px; flex:0 0 auto; padding:10px 15px; border-radius:10px; color:#fff; background:var(--accent); font-size:.88rem; font-weight:700; text-decoration:none; transition:background .18s,transform .18s; }.button:hover { background:var(--accent-dark); transform:translateY(-1px); }
-    .table-wrap { overflow-x:auto; } table { width:100%; min-width:760px; border-collapse:collapse; text-align:left; } th { padding:15px 20px; color:#526079; background:#f8faff; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; } td { padding:18px 20px; border-top:1px solid var(--line); color:#33415b; font-size:.92rem; vertical-align:top; } tbody tr:hover { background:#f8faff; }.tag { display:inline-block; padding:4px 9px; border-radius:999px; color:#28499d; background:#e9efff; font-size:.78rem; font-weight:700; }
-    footer { padding:25px 4px 0; color:#7b879b; font-size:.8rem; text-align:center; }.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
-    @media (max-width:620px) { .page-shell { width:min(100% - 24px,1180px); padding-top:30px; }.hero { align-items:flex-start; flex-direction:column; padding-bottom:24px; }.lesson-count { display:flex; align-items:center; gap:9px; min-width:auto; padding:9px 13px; }.lesson-count strong { margin:0; }.section-heading { align-items:flex-start; flex-direction:column; padding:21px 20px; }.button { width:100%; justify-content:center; } table { min-width:680px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06224a">
+<title>Lekcje zrealizowane</title>
+<script>
+try{var U=JSON.parse(sessionStorage.getItem("kitkeUser")||"null")}catch(e){var U=null}
+if(!U)location.replace("index.html");
+</script>
+<style>
+:root{--a:#0a6cff;--b:#00c2ff;--d:#06224a;--ink:#14213d;--mu:#667892;--ln:#e3eaf5;--bg:#f2f6fc;--card:#fff;--soft:#e8f1ff;--g:linear-gradient(135deg,var(--a),var(--b))}
+@media(prefers-color-scheme:dark){:root{--ink:#e8f0fb;--mu:#93a4bd;--ln:#1f3355;--bg:#0a1424;--card:#10203a;--soft:#16305a}}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;color:var(--ink);background:var(--bg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:30;height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 24px;color:#fff;background:linear-gradient(90deg,var(--d),#0b3b86);box-shadow:0 6px 24px #06224a44}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800}
+.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--g);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px #00c2ff22}}
+.me{display:flex;align-items:center;gap:12px;font-size:14px}
+.me button{border:0;border-radius:99px;padding:7px 15px;background:#fff;color:var(--d);font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.me button:hover{transform:translateY(-2px)}
+.burger{display:none;border:0;background:#fff2;color:#fff;font-size:20px;width:40px;height:40px;border-radius:12px;cursor:pointer}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 68px)}
+aside{position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;padding:20px 12px;background:var(--card);border-right:1px solid var(--ln)}
+.nt{margin:0 12px 10px;color:var(--mu);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+nav a{display:flex;align-items:center;gap:10px;margin:2px 0;padding:10px 12px;border-radius:12px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:.2s}
+nav a i{font-style:normal;width:22px;text-align:center}
+nav a:hover{background:var(--soft);transform:translateX(5px)}
+nav a.on{background:var(--g);color:#fff}
+main{width:min(900px,100%);margin:0 auto;padding:34px 30px 50px}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:28px 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;background:radial-gradient(circle at 90% 10%,#00c2ff99 0,transparent 45%),linear-gradient(135deg,var(--d),#0a56d6)}
+.hero::after{content:"";position:absolute;width:220px;height:220px;right:-50px;bottom:-100px;border-radius:50%;background:#fff1;animation:fl 8s ease-in-out infinite;pointer-events:none}
+@keyframes fl{50%{transform:translateY(-18px) scale(1.06)}}
+.eb{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+.sub{margin:6px 0 0;opacity:.9}
+.dir{display:none;margin-top:14px;padding:8px 14px;border-radius:12px;background:#fff2;font-size:13px;font-weight:600}
+.chip{position:relative;z-index:1;padding:10px 18px;border-radius:16px;background:#fff2;border:1px solid #fff3;backdrop-filter:blur(6px);text-align:center;min-width:92px}
+.chip b{display:block;font-size:26px;line-height:1.1}.chip span{font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 6px}
+.tools input{flex:1;min-width:190px;padding:10px 16px;border:2px solid transparent;border-radius:99px;background:var(--card);color:var(--ink);font:inherit;box-shadow:0 4px 14px #0a2a5a10;transition:.2s}
+.tools input:focus{outline:0;border-color:var(--a)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;color:#fff;background:var(--g);box-shadow:0 8px 20px #0a6cff44;font-weight:700;font-size:14px;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.chips button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;transition:.2s}
+.chips button:hover{transform:translateY(-2px)}.chips button.on{background:var(--g);border-color:transparent;color:#fff}
+.day{margin-top:24px}
+.day h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:14px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.day h3::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--ln)}
+.l{position:relative;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px 18px 16px 22px;margin-bottom:12px;box-shadow:0 8px 26px #0a2a5a12;overflow:hidden;transition:.25s;opacity:0;transform:translateY(18px);animation:up .5s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.l:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0a6cff22}
+.l::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.l h4{margin:8px 0 4px;font-size:17px}
+.l p{margin:0;color:var(--mu)}
+.mt{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mu)}
+.note{background:var(--soft);padding:2px 10px;border-radius:99px}
+.empty{padding:40px;text-align:center;color:var(--mu)}
+@media(max-width:900px){
+ .burger{display:block}.layout{grid-template-columns:1fr}
+ aside{position:fixed;left:0;top:68px;width:270px;z-index:25;transform:translateX(-100%);transition:.3s;box-shadow:10px 0 30px #0005}
+ aside.open{transform:none}main{padding:22px 16px 40px}.me span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.l{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <main class="page-shell">
-    <header class="hero">
-      <div><p class="eyebrow">Dziennik zajęć</p><h1>Lekcje zrealizowane</h1><p class="intro">Przejrzysty wykaz przeprowadzonych zajęć.</p></div>
-      <div class="lesson-count" aria-label="Liczba wpisów"><span>Wpisów</span><strong>3</strong></div>
-    </header>
-    <section class="content-card" aria-labelledby="table-title">
-      <div class="section-heading"><div><h2 id="table-title">Historia zajęć</h2><p>Dodawaj kolejne lekcje w poniższej tabeli.</p></div><a class="button" href="zrea2.html">Semestr II <span aria-hidden="true">→</span></a></div>
-      <div class="table-wrap" tabindex="0">
-        <table><caption class="sr-only">Lista zrealizowanych lekcji</caption>
-          <thead><tr><th scope="col">Data</th><th scope="col">Temat</th><th scope="col">Opis</th><th scope="col">Nauczyciel</th><th scope="col">Uwagi</th><th scope="col">Przedmiot</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>15.09.2026</td>
-              <td>Lekcja organizacyjna. PZO</td>
-              <td>Lekcja organizacyjna, przypomnienie zasad oceniania na lekcjach teoretycznych, zapoznanie z materiałem.</td>
-              <td>Krewedkowski Psiepauch</td>
-              <td>—</td>
-              <td><span class="tag">Teoretyka</span></td>
-            </tr>
-           <tr>
-              <td>15.09.2026</td>
-              <td>Lekcja organizacyjna. </td>
-              <td>Lekcja organizacyjna, zasady oceniania z przedmiotu Podstawy prpgramowania. Zakres materiału</td>
-              <td>Bamboleowski Bamboleo</td>
-              <td>—</td>
-              <td><span class="tag">Podstawy Programowanie</span></td>
-            </tr>
-             <tr>
-              <td>15.09.2026</td>
-              <td>Lekcja organizacyjna. PZO, Zakres materiału</td>
-              <td>Lekcja organizacyjna,materiał na lekcjach HiE, Zasady ocen.</td>
-              <td>Wiedeński Vienna</td>
-              <td>—</td>
-              <td><span class="tag">Historia i Etyka</span></td>
-            </tr>
-            <tr>
-              <td>16.09.2026</td>
-              <td>Organizacja pracy na lekcjach Praktyki</td>
-              <td>Organizujemy pracę na lekcjach praktyki w nowym roku szkolnym, omawiamy zasady oceniania oraz zakres materiału.</td>
-              <td>Koteuowski Koteu</td>
-              <td>—</td>
-              <td><span class="tag">Praktyka</span></td>
-            </tr>
-            <tr>
-              <td>16.09.2026</td>
-              <td>Powtórzenie z klasy PLO</td>
-              <td>Powtarzamy wiedzę z klasy PLO.</td>
-              <td>Koteuowski Koteu</td>
-              <td>—</td>
-              <td><span class="tag">Praktyka</span></td>
-            </tr>
-            <tr>
-              <td>16.09.2026</td>
-              <td>Diagnoza wiedzy z klas PLO</td>
-              <td>Sprawdzamy wiedzę z klasy PLO. Utrwalenie wiadomości sprzed roku.</td>
-              <td>Krewedkowski Psiepauch</td>
-              <td>—</td>
-              <td><span class="tag">Teoretyka</span></td>
-            </tr>
-            <tr>
-              <td>16.09.2026</td>
-              <td>Lekcja Organizacyjna, Zasady pracy na lekcjach i PZO</td>
-              <td>Zapoznanie z treścią materiału oraz zasadami oceniania. Zapoznanie z przedmiotem Matematyka Rozszerzona</td>
-              <td>Wiedeński Vienna</td>
-              <td>—</td>
-              <td><span class="tag">Matematyka Rozszerzona</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <footer>© 2026 · Dziennik zajęć</footer>
-  </main>
+<header class="top">
+ <div style="display:flex;align-items:center;gap:12px"><button class="burger" id="bg" aria-label="Menu">☰</button><div class="brand"><span class="mark">E</span>Zespół Szkół im. Kitkusława</div></div>
+ <div class="me"><span>Witaj, <strong id="un">Kitkisana Lulusiowata</strong></span><button type="button" id="lo">Wyloguj</button></div>
+</header>
+<div class="layout">
+<aside id="sd"><p class="nt">Menu główne</p><nav>
+<a href="startowa.html"><i>🏠</i>Strona główna</a>
+<a href="oceny2.html"><i>📊</i>Oceny</a>
+<a href="obecny2.html"><i>✅</i>Frekwencja</a>
+<a href="uwagi2.html"><i>📌</i>Uwagi</a>
+<a href="wiadomosci-nauczycieli.html"><i>✉️</i>Wiadomości</a>
+<a href="plan3.html"><i>🗓️</i>Plan lekcji</a>
+<a href="Spr.html"><i>📝</i>Sprawdziany i zadania</a>
+<a href="sprawdziany.html"><i>⏰</i>Zapowiedzi prac</a>
+<a href="zast.html"><i>🔄</i>Zastępstwa</a>
+<a class="on" href="zrea.html"><i>📚</i>Lekcje zrealizowane</a>
+<a href="egzaminy.html"><i>🎓</i>O egzaminach</a>
+<a href="SIN.html"><i>🏫</i>Szkoła i nauczyciele</a>
+<a href="galeria.html"><i>📸</i>Galeria</a>
+<a href="szkola.html"><i>🌐</i>Strona szkoły</a>
+<a href="pzo.html"><i>📏</i>Zasady oceniania</a>
+<a href="PLANY%20LEKCYJNE.docx"><i>📄</i>Rozkład materiału</a>
+</nav></aside>
+
+<main id="main">
+ <section class="hero">
+  <div><p class="eb">Dziennik zajęć</p><h1>Lekcje zrealizowane</h1><p class="sub">Przejrzysty wykaz przeprowadzonych zajęć · Semestr I</p><div class="dir" id="dir">🛡️ Zalogowano jako dyrektor — podgląd dziennika ucznia.</div></div>
+  <div class="chip"><b id="cnt">0</b><span>Wpisów</span></div>
+ </section>
+ <div class="tools"><input id="q" type="search" placeholder="Szukaj w tematach i opisach…"><a class="btn" href="zrea2.html">Semestr II →</a></div>
+ <div class="chips" id="chips"></div>
+ <div id="out"></div>
+</main>
+</div>
+
+<script>
+// ====== LEKCJE ====== Wiersz: [data, temat, opis, nauczyciel, uwagi, przedmiot]
+var LESSONS=[
+ ["15.09.2026","Lekcja organizacyjna. PZO","Lekcja organizacyjna, przypomnienie zasad oceniania na lekcjach teoretycznych, zapoznanie z materiałem.","Krewedkowski Psiepauch","—","Teoretyka"],
+ ["15.09.2026","Lekcja organizacyjna.","Lekcja organizacyjna, zasady oceniania z przedmiotu Podstawy programowania. Zakres materiału","Bamboleowski Bamboleo","—","Podstawy programowania"],
+ ["15.09.2026","Lekcja organizacyjna. PZO, Zakres materiału","Lekcja organizacyjna, materiał na lekcjach HiE, Zasady ocen.","Wiedeński Vienna","—","Historia i Etyka"],
+ ["16.09.2026","Organizacja pracy na lekcjach Praktyki","Organizujemy pracę na lekcjach praktyki w nowym roku szkolnym, omawiamy zasady oceniania oraz zakres materiału.","Koteuowski Koteu","—","Praktyka"],
+ ["16.09.2026","Powtórzenie z klasy PLO","Powtarzamy wiedzę z klasy PLO.","Koteuowski Koteu","—","Praktyka"],
+ ["16.09.2026","Diagnoza wiedzy z klas PLO","Sprawdzamy wiedzę z klasy PLO. Utrwalenie wiadomości sprzed roku.","Krewedkowski Psiepauch","—","Teoretyka"],
+ ["16.09.2026","Lekcja Organizacyjna, Zasady pracy na lekcjach i PZO","Zapoznanie z treścią materiału oraz zasadami oceniania. Zapoznanie z przedmiotem Matematyka Rozszerzona","Wiedeński Vienna","—","Matematyka Rozszerzona"]
+];
+// ==================
+var $=function(i){return document.getElementById(i)};
+var sub="all",txt="";
+function col(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return"hsl("+h+",70%,45%)"}
+function draw(){
+ var subs=[];LESSONS.forEach(function(l){if(subs.indexOf(l[5])<0)subs.push(l[5])});
+ $("chips").innerHTML='<button class="'+(sub=="all"?"on":"")+'" data-s="all">Wszystkie</button>'+subs.map(function(s){return'<button class="'+(sub==s?"on":"")+'" data-s="'+s+'">'+s+'</button>'}).join("");
+ var a=LESSONS.filter(function(l){return(sub=="all"||l[5]==sub)&&(!txt||(l[1]+l[2]+l[3]+l[5]).toLowerCase().indexOf(txt)>-1)});
+ $("cnt").textContent=LESSONS.length;
+ if(!a.length){$("out").innerHTML='<div class="empty">Brak lekcji spełniających kryteria.</div>';return}
+ var g={},o="",n=0;a.forEach(function(l){(g[l[0]]=g[l[0]]||[]).push(l)});
+ Object.keys(g).forEach(function(d){
+  o+='<div class="day"><h3>'+d+'</h3>'+g[d].map(function(l){
+   return'<div class="l" style="--c:'+col(l[5])+';animation-delay:'+(n++)*60+'ms"><span class="tag">'+l[5]+'</span><h4>'+l[1]+'</h4><p>'+l[2]+'</p><div class="mt"><span>👩‍🏫 '+l[3]+'</span>'+(l[4]&&l[4]!="—"?'<span class="note">'+l[4]+'</span>':"")+'</div></div>';
+  }).join("")+'</div>';
+ });
+ $("out").innerHTML=o;
+}
+document.addEventListener("click",function(e){var t=e.target;if(t.dataset.s){sub=t.dataset.s;draw()}});
+$("q").addEventListener("input",function(){txt=this.value.toLowerCase();draw()});
+if(U){$("un").textContent=U.imie;if(U.rola=="dyrektor")$("dir").style.display="block"}
+$("lo").onclick=function(){try{sessionStorage.removeItem("kitkeUser")}catch(e){}location.href="index.html"};
+var sd=$("sd");$("bg").onclick=function(){sd.classList.toggle("open")};$("main").addEventListener("click",function(){sd.classList.remove("open")});
+draw();
+</script>
 </body>
 </html>
