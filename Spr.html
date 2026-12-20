@@ -105,11 +105,12 @@ document.getElementById("nav").innerHTML=MENU.map(function(m){return'<a'+(m[2]==
 // ====== DANE ======
 // Sprawdziany: [przedmiot, data, temat, rodzaj]
 var TESTS=[
- ["Praktyka","23.09.2026","Test wiedzy z kl.PLO ","Sprawdzian"],
- ["Teoretyka","24.09.2026","Prosty kod HTML ","Kartkówka"]
+ ["Teoretyka","14.01.2027","Minecraft, Roblox i Gry Supercelll  ","Sprawdzian"],
+
 ];
 // Zadania domowe: [przedmiot, data oddania, opis, status (done/pending/missed), uwagi]
 var HW=[];
+  ["Teoretyka","14.01.2027","Wykonam zadania z Windowsa i Linuxa (wysłane na mail, odeślę je na adres psiepauchkrewedkowski@gmail.com)  ","Do wykonania"],
 // ===================
 var ST={done:"Wykonane",pending:"Do zrobienia",missed:"Nieoddane"};
 function fill(id,rows,cols,fn){document.querySelector("#"+id+" tbody").innerHTML=rows.length?rows.map(fn).join(""):'<tr class="empty"><td colspan="'+cols+'">Brak wpisów.</td></tr>'}
