@@ -75,6 +75,8 @@ tbody tr:hover td{background:var(--soft)}
 .btn{padding:12px 20px;border:0;border-radius:99px;color:#fff;background:var(--g);box-shadow:0 8px 20px #0a6cff44;cursor:pointer;font:inherit;font-weight:700;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.btn:disabled{cursor:wait;opacity:.7}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 4px 0;color:var(--mu);font-size:13px}
+.grade{display:inline-grid;min-width:30px;min-height:30px;place-items:center;padding:2px 8px;border-radius:9px;font-weight:800;color:var(--ink);background:var(--soft)}.grade.g5{color:#0b6b3a;background:#dff7ea}.grade.g4{color:#0a4fc4;background:#dbe9ff}.grade.g3{color:#8a5a00;background:#fff3cf}.grade.g2{color:#b33c42;background:#ffe5e8}
+.notice{position:fixed;right:22px;bottom:22px;z-index:50;max-width:330px;padding:13px 16px;border-radius:14px;color:#fff;background:var(--d);box-shadow:0 10px 28px rgba(0,0,0,.25);font-size:14px;opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}.notice.show{opacity:1;transform:none}
 @media(max-width:900px){
  .burger{display:block}.layout{grid-template-columns:1fr}
  aside{position:fixed;left:0;top:68px;width:270px;z-index:25;transform:translateX(-100%);transition:.3s;box-shadow:10px 0 30px #0005}
@@ -90,22 +92,20 @@ tbody tr:hover td{background:var(--soft)}
 </header>
 <div class="layout">
 <aside id="sd"><p class="nt">Menu główne</p><nav>
-<a class="on" href="startowa.html"><i>🏠</i>Strona główna</a>
-<a href="oceny2.html"><i>📊</i>Oceny</a>
-<a href="obecny2.html"><i>✅</i>Frekwencja</a>
-<a href="uwagi2.html"><i>📌</i>Uwagi</a>
-<a href="wiadomosci.html"><i>✉️</i>Wiadomości</a>
-<a href="plan3.html"><i>🗓️</i>Plan lekcji</a>
-<a href="Spr.html"><i>📝</i>Sprawdziany i zadania</a>
-<a href="sprawdziany.html"><i>⏰</i>Zapowiedzi prac</a>
-<a href="zast.html"><i>🔄</i>Zastępstwa</a>
-<a href="zrea.html"><i>📚</i>Lekcje zrealizowane</a>
-<a href="egzaminy.html"><i>🎓</i>O egzaminach</a>
-<a href="SIN.html"><i>🏫</i>Szkoła i nauczyciele</a>
-<a href="galeria.html"><i>📸</i>Galeria</a>
-<a href="szkola.html"><i>🌐</i>Strona szkoły</a>
-<a href="pzo.html"><i>📏</i>Zasady oceniania</a>
-<a href="PLANY%20LEKCYJNE.docx"><i>📄</i>Rozkład materiału</a>
+<a class="on" href="https://kreweda.github.io/dzienniknup/startowa.html"><i>🏠</i>Strona główna</a>
+<a href="https://kreweda.github.io/dzienniknup/oceny2.html"><i>📊</i>Oceny</a>
+<a href="https://kreweda.github.io/dzienniknup/obecny2.html"><i>✅</i>Frekwencja</a>
+<a href="https://kreweda.github.io/dzienniknup/uwagi2.html"><i>📌</i>Uwagi</a>
+<a href="https://kreweda.github.io/dzienniknup/wiadomosci.html"><i>✉️</i>Wiadomości</a>
+<a href="https://kreweda.github.io/dzienniknup/plan3.html"><i>🗓️</i>Plan lekcji</a>
+<a href="https://kreweda.github.io/dzienniknup/Spr.html"><i>📝</i>Sprawdziany i zadania</a>
+<a href="https://kreweda.github.io/dzienniknup/zast.html"><i>🔄</i>Zastępstwa</a>
+<a href="https://kreweda.github.io/dzienniknup/zrea.html"><i>📚</i>Lekcje zrealizowane</a>
+<a href="https://kreweda.github.io/dzienniknup/egzaminy.html"><i>🎓</i>O egzaminach</a>
+<a href="https://kreweda.github.io/dzienniknup/SIN.html"><i>🏫</i>Szkoła i nauczyciele</a>
+<a href="https://kreweda.github.io/dzienniknup/szkola.html"><i>🌐</i>Strona szkoły</a>
+<a href="https://kreweda.github.io/dzienniknup/pzo.html"><i>📏</i>Zasady oceniania</a>
+<a href="https://kreweda.github.io/dzienniknup/PLANY%20LEKCYJNE.docx"><i>📄</i>Rozkład materiału</a>
 </nav></aside>
 
 <main id="start">
@@ -114,23 +114,24 @@ tbody tr:hover td{background:var(--soft)}
  <section class="card stu rv" style="animation-delay:.1s"><div class="sm"><div class="av">KL</div><div><strong>Kitkisana Lulusiowata</strong><p>Klasa 1MT</p></div></div><div class="meta"><strong>Wychowawca</strong>mgr Pero Perowski</div></section>
 
  <section class="dash">
-  <article class="card rv" style="animation-delay:.2s"><div class="ch"><div><h2>Zbliżające się sprawdziany</h2><p>Najbliższy termin</p></div><span class="badge">1 wydarzenie</span></div>
-   <div class="test"><div class="dt">16<br>WRZ</div><div><strong>Teoretyka</strong><span>Diagnoza z kl. PLO</span></div></div>
-   <a class="more" href="sprawdziany.html">Zobacz wszystkie zapowiedzi →</a></article>
+  <article class="card rv" style="animation-delay:.2s"><div class="ch"><div><h2>Zbliżające się sprawdziany</h2><p>Najbliższy termin</p></div><span class="badge" id="tb">…</span></div>
+   <div id="tl"><div class="test"><div><span>Wczytywanie…</span></div></div></div>
+   <a class="more" href="https://kreweda.github.io/dzienniknup/sprawdziany.html">Zobacz wszystkie zapowiedzi →</a></article>
   <article class="card info rv" style="animation-delay:.3s"><div class="ii">i</div><h2>Witaj w dzienniku</h2><p>Sprawdzaj tu oceny, frekwencję, plan lekcji i aktualne informacje ze szkoły.</p></article>
  </section>
 
  <section class="quick rv" style="animation-delay:.35s">
-  <a href="oceny2.html"><i>📊</i>Oceny</a><a href="plan3.html"><i>🗓️</i>Plan lekcji</a><a href="obecny2.html"><i>✅</i>Frekwencja</a><a href="wiadomosci-nauczycieli.html"><i>✉️</i>Wiadomości</a>
+  <a href="https://kreweda.github.io/dzienniknup/oceny2.html"><i>📊</i>Oceny</a><a href="https://kreweda.github.io/dzienniknup/plan3.html"><i>🗓️</i>Plan lekcji</a><a href="https://kreweda.github.io/dzienniknup/obecny2.html"><i>✅</i>Frekwencja</a><a href="https://kreweda.github.io/dzienniknup/wiadomosci.html"><i>✉️</i>Wiadomości</a>
  </section>
 
  <section class="card gr rv" style="animation-delay:.4s"><div class="ch"><div><h2>Ostatnie oceny</h2><p>Najnowsze wpisy nauczycieli</p></div></div>
-  <div class="tw"><table id="grades-table"><thead><tr><th>Data</th><th>Ocena</th><th>Symbol</th><th>Nauczyciel</th><th>Komentarz</th><th>Przedmiot</th></tr></thead><tbody><tr class="empty"><td colspan="6">Brak dodanych ocen.</td></tr></tbody></table></div></section>
+  <div class="tw"><table id="grades-table"><thead><tr><th>Data</th><th>Ocena</th><th>Symbol</th><th>Nauczyciel</th><th>Komentarz</th><th>Przedmiot</th></tr></thead><tbody><tr class="empty"><td colspan="6">Wczytywanie ocen…</td></tr></tbody></table></div></section>
 
  <div class="act"><button class="btn" id="export-pdf" type="button">📄 Eksportuj oceny do PDF</button></div>
  <footer class="foot"><span>Administratorem dziennika jest Psiepauch Krewedkowski</span><span>Wersja dziennika 2026.01</span></footer>
 </main>
 </div>
+<div class="notice" role="status" aria-live="polite"></div>
 
 <script>
 // nazwa z sesji logowania (uczennica / dyrektor)
@@ -144,10 +145,57 @@ var sd=document.getElementById("sd");
 document.getElementById("bg").onclick=function(){sd.classList.toggle("open")};
 document.getElementById("start").onclick=function(){sd.classList.remove("open")};
 
-document.querySelector('#export-pdf').addEventListener('click', () => {
-  if (!window.jspdf?.jsPDF) { alert('Biblioteka PDF jeszcze się wczytuje. Spróbuj ponownie za chwilę.'); return; }
-  const button = document.querySelector('#export-pdf'); button.disabled = true;
-  try { const { jsPDF } = window.jspdf; const pdf = new jsPDF({unit:'mm',format:'a4'}); const table = document.querySelector('#grades-table'); const rows = [...table.tBodies[0].rows].filter(row => !row.classList.contains('empty')).map(row => [...row.cells].map(cell => cell.textContent.trim())); pdf.setFillColor(6,34,74); pdf.rect(0,0,210,32,'F'); pdf.setTextColor(255,255,255); pdf.setFontSize(17); pdf.text('Ostatnie oceny',14,15); pdf.setFontSize(9); pdf.text('Kitkisana Lulusiowata | Klasa 1MT',14,23); pdf.autoTable({head:[[...table.tHead.rows[0].cells].map(cell => cell.textContent)],body:rows.length ? rows : [['Brak dodanych ocen.','','','','','']],startY:41,margin:{left:14,right:14},theme:'grid',styles:{fontSize:8,cellPadding:3},headStyles:{fillColor:[10,108,255]}}); pdf.save('ostatnie-oceny.pdf'); } finally { button.disabled = false; }
+// ====== DANE NA ŻYWO z oceny2.html i Spr.html ======
+// Pobiera blok danych (między "// ======" a "// ===================") z tamtych stron.
+function loadData(file,key){
+ return fetch(file,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(file);return r.text()}).then(function(txt){
+  var m=txt.match(/\/\/ ======[^\n]*\n([\s\S]*?)\n\/\/ =+\s*\n/);if(!m)throw new Error(file);
+  return new Function(m[1]+";return "+key+";")();
+ });
+}
+function pd(s){var p=String(s).split(".");return new Date(+p[2],+p[1]-1,+p[0])}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function chip(v){var m=String(v).match(/^[+-]?([1-6])/),c="";if(m){var n=+m[1];c=n>=5?"g5":n==4?"g4":n==3?"g3":"g2"}else if(/wzorow|bardzo dobre/i.test(v))c="g5";else if(/dobre/i.test(v))c="g4";return'<span class="grade '+c+'">'+esc(v)+'</span>'}
+var MON=["STY","LUT","MAR","KWI","MAJ","CZE","LIP","SIE","WRZ","PAŹ","LIS","GRU"];
+
+loadData("oceny2.html","SUBJECTS").then(function(S){
+ var all=[];S.forEach(function(s){s.rows.forEach(function(r,i){all.push({d:pd(r[0]),i:i,r:[r[0],r[1],r[2],r[4],r[3],s.name]})})});
+ all.sort(function(a,b){return b.d-a.d||b.i-a.i});
+ var rows=all.slice(0,10).map(function(x){var r=x.r;return"<tr><td>"+esc(r[0])+"</td><td>"+chip(r[1])+"</td><td>"+esc(r[2])+"</td><td>"+esc(r[3])+"</td><td>"+esc(r[4])+"</td><td>"+esc(r[5])+"</td></tr>"}).join("");
+ document.querySelector("#grades-table tbody").innerHTML=rows||'<tr class="empty"><td colspan="6">Brak dodanych ocen.</td></tr>';
+}).catch(function(){document.querySelector("#grades-table tbody").innerHTML='<tr class="empty"><td colspan="6">Nie udało się wczytać ocen.</td></tr>'});
+
+loadData("Spr.html","TESTS").then(function(T){
+ var t0=new Date();t0.setHours(0,0,0,0);
+ var up=T.filter(function(r){return pd(r[1])>=t0}).sort(function(a,b){return pd(a[1])-pd(b[1])});
+ var n=up.length;
+ document.getElementById("tb").textContent=n+(n==1?" wydarzenie":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?" wydarzenia":" wydarzeń");
+ document.getElementById("tl").innerHTML=n?up.slice(0,3).map(function(r){var d=pd(r[1]);return'<div class="test"><div class="dt">'+d.getDate()+"<br>"+MON[d.getMonth()]+'</div><div><strong>'+esc(r[0])+"</strong><span>"+esc(String(r[2]).trim())+" · "+esc(r[3])+"</span></div></div>"}).join(""):'<div class="test"><div><span>Brak zbliżających się sprawdzianów.</span></div></div>';
+}).catch(function(){document.getElementById("tb").textContent="błąd";document.getElementById("tl").innerHTML='<div class="test"><div><span>Nie udało się wczytać sprawdzianów.</span></div></div>'});
+
+// ====== PDF (font z polskimi znakami) ======
+function notify(m){var n=document.querySelector(".notice");n.textContent=m;n.classList.add("show");setTimeout(function(){n.classList.remove("show")},4000)}
+let fontsP;
+const fontUrl=f=>`https://cdn.jsdelivr.net/gh/edx/edx-fonts@master/open-sans/fonts/${f}`;
+function b64(buf){const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)}
+async function loadFonts(pdf){
+ if(!fontsP)fontsP=Promise.all([fetch(fontUrl('Regular/OpenSans-Regular.ttf')),fetch(fontUrl('Bold/OpenSans-Bold.ttf'))]).then(async r=>{if(r.some(x=>!x.ok))throw new Error('font');return Promise.all(r.map(async x=>b64(await x.arrayBuffer())))});
+ const [rg,bd]=await fontsP;
+ pdf.addFileToVFS('OpenSans-Regular.ttf',rg);pdf.addFont('OpenSans-Regular.ttf','OpenSans','normal');
+ pdf.addFileToVFS('OpenSans-Bold.ttf',bd);pdf.addFont('OpenSans-Bold.ttf','OpenSans','bold');
+}
+document.querySelector('#export-pdf').addEventListener('click',async()=>{
+ if(!window.jspdf||!window.jspdf.jsPDF){notify('Biblioteka PDF jeszcze się wczytuje. Spróbuj ponownie za chwilę.');return}
+ const btn=document.querySelector('#export-pdf');btn.disabled=true;
+ try{
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});await loadFonts(pdf);
+  const table=document.querySelector('#grades-table');
+  const rows=[...table.tBodies[0].rows].filter(r=>!r.classList.contains('empty')).map(r=>[...r.cells].map(c=>c.textContent.trim()));
+  pdf.setFillColor(6,34,74);pdf.rect(0,0,210,32,'F');pdf.setTextColor(255,255,255);pdf.setFont('OpenSans','bold');pdf.setFontSize(17);pdf.text('Ostatnie oceny',14,15);pdf.setFont('OpenSans','normal');pdf.setFontSize(9);pdf.text('Kitkisana Lulusiowata | Klasa 1MT',14,23);
+  pdf.autoTable({head:[[...table.tHead.rows[0].cells].map(c=>c.textContent)],body:rows.length?rows:[['Brak dodanych ocen.','','','','','']],startY:41,margin:{left:14,right:14},theme:'grid',styles:{font:'OpenSans',fontSize:8,cellPadding:3},headStyles:{fillColor:[10,108,255]}});
+  pdf.save('ostatnie-oceny.pdf');notify('Gotowe - plik PDF został pobrany.');
+ }catch(e){console.error(e);notify('Nie udało się utworzyć PDF. Sprawdź połączenie z internetem i spróbuj ponownie.')}
+ finally{btn.disabled=false}
 });
 </script>
 </body>
