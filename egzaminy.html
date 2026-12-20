@@ -107,13 +107,13 @@ document.getElementById("nav").innerHTML=MENU.map(function(m){return'<a'+(m[2]==
 // Egzamin: [egzamin, data, godzina rozpoczęcia, czas trwania, miejsce, informacje]
 var MIEJSCE="ZESPÓŁ SZKÓŁ KITKUSŁAWSKICH";
 var EX1=[
- ["Egzamin Teoretyczny Próbny","24 listopad 2025","16:00","40 minut",MIEJSCE,"Egzamin Próbny, teoretyczny na podstawie wiedzy z I semestru, sprawdzający wiedzę teoretyczną z przedmiotów: teoretyka, historia i etyka"],
- ["Egzamin Praktyczny Próbny ","25 listopad 2025","16:00","30 minut",MIEJSCE,"Egzamin próbny, praktyczny na podstawie wiedzy z I semestru, sprawdzający wiedzę praktyczną z przedmiotów Praktyka oraz Podstawy Języków Programowania"]
+ ["Egzamin Teoretyczny Próbny","7 Grudzień 2026","16:15","90 minut",MIEJSCE,"Egzamin Próbny Teoretyczny z wiedzy na st. C-Plo"],
+ ["Egzamin Praktyczny Próbny ","8 Grudzień 2026","16:15","60 minut",MIEJSCE,"Egzamin próbny Praktyczny z wiedzy na st. C-Plo"]
 ];
 var EX2=[
- ["Egzamin Teoretyczny","18 Maj 2026","16:00","50 minut",MIEJSCE,"Egzamin Klasyfikacyjny do stopnia PLO, sprawdzający wiedzę teoretyczną z przedmiotów teoretyka oraz historia i etyka"],
- ["Egzamin Praktyczny","19 Maj 2026","16:00","35 minut",MIEJSCE,"Egzamin Klasyfikacyjny do stopnia PLO, sprawdzający wiedzę praktyczną z przedmiotów praktyka oraz podstawy języków programowania"],
- ["Egzamin Ustny","20 Maj 2026","16:00","20 minut",MIEJSCE,"Egzamin Klasyfikacyjny do stopnia PLO, sprawdzający ogólną wiedzę."]
+ ["Egzamin Teoretyczny","18 Maj 2027","16:15","90 minut",MIEJSCE,"Egzamin Teoretyczny na stopień C-PLO"],
+ ["Egzamin Praktyczny","19 Maj 2027","16:15","60 minut",MIEJSCE,"Egzamin Praktyczny na stopień C-PLO"],
+ ["Egzamin Ustny","20 Maj 2027","16:15","50 minut",MIEJSCE,"Egzamin Ustny na stopień C-PLO."]
 ];
 // ===================
 function fill(id,rows){document.querySelector("#"+id+" tbody").innerHTML=rows.length?rows.map(function(r){return"<tr><td><strong>"+r[0]+"</strong></td>"+r.slice(1).map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join(""):'<tr class="empty"><td colspan="6">Brak egzaminów.</td></tr>'}
