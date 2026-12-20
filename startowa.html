@@ -77,6 +77,8 @@ tbody tr:hover td{background:var(--soft)}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 4px 0;color:var(--mu);font-size:13px}
 .grade{display:inline-grid;min-width:30px;min-height:30px;place-items:center;padding:2px 8px;border-radius:9px;font-weight:800;color:var(--ink);background:var(--soft)}.grade.g5{color:#0b6b3a;background:#dff7ea}.grade.g4{color:#0a4fc4;background:#dbe9ff}.grade.g3{color:#8a5a00;background:#fff3cf}.grade.g2{color:#b33c42;background:#ffe5e8}
 .notice{position:fixed;right:22px;bottom:22px;z-index:50;max-width:330px;padding:13px 16px;border-radius:14px;color:#fff;background:var(--d);box-shadow:0 10px 28px rgba(0,0,0,.25);font-size:14px;opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}.notice.show{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}.st{padding:16px 18px}.st span{display:block;color:var(--mu);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.st b{display:block;margin-top:4px;font-size:28px;line-height:1.2}.st small{color:var(--mu);font-size:13px}
+.new{margin-left:6px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800;color:#fff;background:var(--g);vertical-align:middle}
 @media(max-width:900px){
  .burger{display:block}.layout{grid-template-columns:1fr}
  aside{position:fixed;left:0;top:68px;width:270px;z-index:25;transform:translateX(-100%);transition:.3s;box-shadow:10px 0 30px #0005}
@@ -113,6 +115,13 @@ tbody tr:hover td{background:var(--soft)}
 
  <section class="card stu rv" style="animation-delay:.1s"><div class="sm"><div class="av">KL</div><div><strong>Kitkisana Lulusiowata</strong><p>Klasa 1MT</p></div></div><div class="meta"><strong>Wychowawca</strong>mgr Pero Perowski</div></section>
 
+ <section class="stats rv" style="animation-delay:.15s">
+  <div class="card st"><span>Średnia ogólna</span><b id="s-avg">…</b><small id="s-avgc">&nbsp;</small></div>
+  <div class="card st"><span>Frekwencja</span><b id="s-att">…</b><small id="s-attc">&nbsp;</small></div>
+  <div class="card st"><span>Zachowanie</span><b id="s-beh">…</b><small id="s-behc">&nbsp;</small></div>
+  <div class="card st"><span>Nowe oceny</span><b id="s-new">…</b><small id="s-newc">&nbsp;</small></div>
+ </section>
+
  <section class="dash">
   <article class="card rv" style="animation-delay:.2s"><div class="ch"><div><h2>Zbliżające się sprawdziany</h2><p>Najbliższy termin</p></div><span class="badge" id="tb">…</span></div>
    <div id="tl"><div class="test"><div><span>Wczytywanie…</span></div></div></div>
@@ -124,8 +133,8 @@ tbody tr:hover td{background:var(--soft)}
   <a href="https://kreweda.github.io/dzienniknup/oceny2.html"><i>📊</i>Oceny</a><a href="https://kreweda.github.io/dzienniknup/plan3.html"><i>🗓️</i>Plan lekcji</a><a href="https://kreweda.github.io/dzienniknup/obecny2.html"><i>✅</i>Frekwencja</a><a href="https://kreweda.github.io/dzienniknup/wiadomosci.html"><i>✉️</i>Wiadomości</a>
  </section>
 
- <section class="card gr rv" style="animation-delay:.4s"><div class="ch"><div><h2>Ostatnie oceny</h2><p>Najnowsze wpisy nauczycieli</p></div></div>
-  <div class="tw"><table id="grades-table"><thead><tr><th>Data</th><th>Ocena</th><th>Symbol</th><th>Nauczyciel</th><th>Komentarz</th><th>Przedmiot</th></tr></thead><tbody><tr class="empty"><td colspan="6">Wczytywanie ocen…</td></tr></tbody></table></div></section>
+ <section class="card gr rv" style="animation-delay:.4s"><div class="ch"><div><h2>Ostatnie oceny</h2><p>5 najnowszych wpisów nauczycieli</p></div></div>
+  <div class="tw"><table id="grades-table"><thead><tr><th>Data</th><th>Ocena</th><th>Symbol</th><th>Nauczyciel</th><th>Komentarz</th><th>Przedmiot</th></tr></thead><tbody><tr class="empty"><td colspan="6">Wczytywanie ocen…</td></tr></tbody></table></div><a class="more" href="https://kreweda.github.io/dzienniknup/oceny2.html">Zobacz wszystkie oceny →</a></section>
 
  <div class="act"><button class="btn" id="export-pdf" type="button">📄 Eksportuj oceny do PDF</button></div>
  <footer class="foot"><span>Administratorem dziennika jest Psiepauch Krewedkowski</span><span>Wersja dziennika 2026.01</span></footer>
@@ -158,12 +167,38 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function chip(v){var m=String(v).match(/^[+-]?([1-6])/),c="";if(m){var n=+m[1];c=n>=5?"g5":n==4?"g4":n==3?"g3":"g2"}else if(/wzorow|bardzo dobre/i.test(v))c="g5";else if(/dobre/i.test(v))c="g4";return'<span class="grade '+c+'">'+esc(v)+'</span>'}
 var MON=["STY","LUT","MAR","KWI","MAJ","CZE","LIP","SIE","WRZ","PAŹ","LIS","GRU"];
 
+function gv(v){var m=String(v).trim().match(/^([+-])?([1-6])([+-])?$/);if(!m)return null;var s=m[1]||m[3];return Number(m[2])+(s=="+"?.5:s=="-"?-.25:0)}
+function stat(id,v,cap){document.getElementById(id).textContent=v;document.getElementById(id+"c").textContent=cap||"\u00a0"}
+
 loadData("oceny2.html","SUBJECTS").then(function(S){
- var all=[];S.forEach(function(s){s.rows.forEach(function(r,i){all.push({d:pd(r[0]),i:i,r:[r[0],r[1],r[2],r[4],r[3],s.name]})})});
+ var all=[],avgs=[],beh=null;
+ S.forEach(function(s){
+  var vals=[];
+  s.rows.forEach(function(r,i){all.push({d:pd(r[0]),i:i,id:[r[0],s.name,r[1],r[2],r[3]].join("|"),r:[r[0],r[1],r[2],r[4],r[3],s.name]});var g=gv(r[1]);if(g!==null)vals.push(g)});
+  if(vals.length)avgs.push(vals.reduce(function(a,b){return a+b},0)/vals.length);
+  if(/zachowanie/i.test(s.name))beh=s;
+ });
+ // co jest nowe od ostatniej wizyty (zapamiętane w przeglądarce)
+ var key="kitkeSeen:"+(U&&U.imie||""),seen=null,fresh={},ids=all.map(function(x){return x.id});
+ try{seen=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+ if(seen)ids.forEach(function(id){if(seen.indexOf(id)<0)fresh[id]=1});
+ try{localStorage.setItem(key,JSON.stringify(ids))}catch(e){}
+ // 5 najnowszych ocen
  all.sort(function(a,b){return b.d-a.d||b.i-a.i});
- var rows=all.slice(0,10).map(function(x){var r=x.r;return"<tr><td>"+esc(r[0])+"</td><td>"+chip(r[1])+"</td><td>"+esc(r[2])+"</td><td>"+esc(r[3])+"</td><td>"+esc(r[4])+"</td><td>"+esc(r[5])+"</td></tr>"}).join("");
+ var rows=all.slice(0,5).map(function(x){var r=x.r;return"<tr><td>"+esc(r[0])+"</td><td>"+chip(r[1])+(fresh[x.id]?' <span class="new">NOWA</span>':"")+"</td><td>"+esc(r[2])+"</td><td>"+esc(r[3])+"</td><td>"+esc(r[4])+"</td><td>"+esc(r[5])+"</td></tr>"}).join("");
  document.querySelector("#grades-table tbody").innerHTML=rows||'<tr class="empty"><td colspan="6">Brak dodanych ocen.</td></tr>';
-}).catch(function(){document.querySelector("#grades-table tbody").innerHTML='<tr class="empty"><td colspan="6">Nie udało się wczytać ocen.</td></tr>'});
+ // kafelki
+ stat("s-avg",avgs.length?(avgs.reduce(function(a,b){return a+b},0)/avgs.length).toFixed(2):"-",avgs.length?"z "+avgs.length+" przedmiotów":"");
+ var pts=beh&&beh.rows.length?String(beh.rows[beh.rows.length-1][1]).match(/\((\d+)\s*p\)/i):null;
+ stat("s-beh",beh?beh.fin:"-",pts?pts[1]+" pkt":"");
+ var n=Object.keys(fresh).length;
+ stat("s-new",seen?n:"-",seen?"od ostatniej wizyty":"pierwsza wizyta");
+}).catch(function(){document.querySelector("#grades-table tbody").innerHTML='<tr class="empty"><td colspan="6">Nie udało się wczytać ocen.</td></tr>';["s-avg","s-beh","s-new"].forEach(function(i){stat(i,"—","")})});
+
+loadData("obecny2.html","ATT").then(function(A){
+ var p=A.filter(function(r){return r[2]=="p"}).length,a=A.filter(function(r){return r[2]=="a"}).length;
+ stat("s-att",p+a?Math.round(p/(p+a)*100)+"%":"-","obecny "+p+" · nieobecny "+a);
+}).catch(function(){stat("s-att","—","")});
 
 loadData("Spr.html","TESTS").then(function(T){
  var t0=new Date();t0.setHours(0,0,0,0);
