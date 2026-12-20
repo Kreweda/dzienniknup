@@ -41,6 +41,7 @@ h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 18px;cursor:pointer;transition:.2s}
 .tabs button:hover{transform:translateY(-2px)}.tabs button.on{background:var(--g);border-color:transparent;color:#fff}
+.tools select{padding:9px 14px;border:1px solid var(--ln);border-radius:99px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .tools input{margin-left:auto;min-width:190px;padding:9px 16px;border:2px solid transparent;border-radius:99px;background:var(--card);color:var(--ink);font:inherit;box-shadow:0 4px 14px #0a2a5a10;transition:.2s}
 .tools input:focus{outline:0;border-color:var(--a)}
 h3.gh{margin:22px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
@@ -102,7 +103,7 @@ table.dy th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:v
 
 <main id="main">
  <section class="hero"><p class="eb">Dziennik elektroniczny</p><h1>Plan lekcji</h1><p class="sub">Wybierz klasę, nauczyciela lub salę, aby zobaczyć plan lekcji.</p><div class="dir" id="dir">🛡️ Zalogowano jako dyrektor — podgląd dziennika ucznia.</div></section>
- <div class="tools"><div class="tabs" id="tabs"></div><input id="q" type="search" placeholder="Szukaj planu…"></div>
+ <div class="tools"><div class="tabs" id="tabs"></div><select id="sem" aria-label="Semestr"><option value="2">Semestr II (nowy plan)</option><option value="1">Semestr I (poprzedni plan)</option></select><input id="q" type="search" placeholder="Szukaj planu…"></div>
  <div id="out"></div>
 </main>
 </div>
@@ -114,7 +115,7 @@ var SL=["16:10–16:35","16:40–17:05","17:10–17:35","17:40–18:05"];
 var SUBJ={"TEOR":"Teoretyka","P.PRO":"Podstawy Programowania","HIE":"Historia i Etyka","WF/WY":"WF / Godzina Wychowawcza","PRAK":"Praktyka","MAT":"Matematyka","MUZ":"Muzyka","MATRO":"Matematyka Rozszerzona","MAT.DOD":"Matematyka dodatkowa"};
 var DN=["Wtorek","Środa","Czwartek"];
 // [klasa, dzień(0=wt,1=śr,2=czw), lekcja(0-3), przedmiot, nauczyciel, sala]
-var L=[
+var L1=[
 ["1PRO",0,1,"PRAK","KK","AU"],["1PRO",0,2,"TEOR","PK","AU"],["1PRO",0,3,"WF/WY","KK","G1"],
 ["1PRO",1,0,"TEOR","PK","P1"],["1PRO",2,0,"HIE","VW","G1"],["1PRO",2,1,"PRAK","KK","D1"],
 
@@ -134,6 +135,53 @@ var L=[
 ["1MT",1,0,"WF/WY","PE","AP"],["1MT",1,1,"PRAK","KK","AP"],["1MT",1,2,"MAT","VW","AU"],
 ["1MT",2,0,"MUZ","PE","AU"],["1MT",2,1,"MATRO","VW","G2"],["1MT",2,2,"TEOR","PK","AP"],["1MT",2,3,"PRAK","KK","G1"]
 ];
+// Semestr II — nowy plan (te same godziny przedmiotów, nowe terminy i sale)
+var L2=[
+["1PRO",0,0,"PRAK","KK","AP"],
+["1PRO",0,1,"TEOR","PK","G2"],
+["1PRO",1,0,"HIE","VW","D1"],
+["1PRO",1,1,"TEOR","PK","G2"],
+["1PRO",2,0,"PRAK","KK","AP"],
+["1PRO",2,1,"WF/WY","KK","AP"],
+["1NUP",0,2,"HIE","VW","P1"],
+["1NUP",0,3,"TEOR","PK","G2"],
+["1NUP",1,0,"TEOR","PE","G1"],
+["1NUP",1,1,"PRAK","KK","G1"],
+["1NUP",2,0,"WF/WY","BB","P1"],
+["1NUP",2,1,"P.PRO","BB","P1"],
+["1NUP",2,2,"PRAK","KK","P1"],
+["1NUP",2,3,"TEOR","PK","G2"],
+["2NUP",0,0,"TEOR","VW","D1"],
+["2NUP",0,1,"P.PRO","BB","D1"],
+["2NUP",0,2,"PRAK","KK","D1"],
+["2NUP",0,3,"HIE","VW","D1"],
+["2NUP",1,0,"PRAK","KK","AP"],
+["2NUP",1,1,"PRAK","BB","AP"],
+["2NUP",1,2,"TEOR","PK","G2"],
+["2NUP",1,3,"TEOR","PK","G2"],
+["1PLO",0,0,"P.PRO","BB","P1"],
+["1PLO",0,1,"PRAK","KK","P1"],
+["1PLO",1,0,"TEOR","PK","G2"],
+["1PLO",1,1,"HIE","VW","AU"],
+["1PLO",1,2,"WF/WY","VW","AU"],
+["1PLO",1,3,"PRAK","KK","AU"],
+["1PLO",2,0,"WF/WY","PK","G2"],
+["1PLO",2,1,"TEOR","PK","G2"],
+["1PLO",2,2,"TEOR","PK","G2"],
+["1PLO",2,3,"PRAK","KK","AP"],
+["1MT",0,0,"TEOR","PK","G2"],
+["1MT",0,1,"MAT.DOD","VW","AP"],
+["1MT",0,2,"TEOR","PK","G2"],
+["1MT",0,3,"PRAK","KK","P1"],
+["1MT",1,0,"P.PRO","BB","P1"],
+["1MT",1,1,"MUZ","PE","P1"],
+["1MT",1,2,"PRAK","KK","P1"],
+["1MT",1,3,"MATRO","VW","P1"],
+["1MT",2,0,"WF/WY","PE","AU"],
+["1MT",2,1,"MAT","VW","AU"],
+["1MT",2,2,"HIE","VW","AU"]
+];
+var L=L2;
 var DYZ=[["Psiepauch Krewedkowski (PK)","Wtorek","15:50–16:05","G1"],["Psiepauch Krewedkowski (PK)","Czwartek","15:50–16:05","G1"],["Koteu Koteuowski (KK)","Środa","15:50–16:05","G2"],["Vienna Wiedeński (VW)","Czwartek","17:40–18:00","D1"],["Bamboleo Bambolewoski (BB)","Wtorek","17:10–17:30","G2"],["Pero Perowski (PE)","Środa","17:40–18:00","G1"]];
 
 // ====== ZAKŁADKI ======
@@ -175,7 +223,7 @@ function table(type,key){
   }
   h+='</tr>';
  }
- return h+'</table></div><p class="foot">Plan lekcji wygenerowany: 15 wrz 2026</p>';
+ return h+'</table></div><p class="foot">Plan lekcji wygenerowany: '+(L===L1?'15 wrz 2026 (semestr I)':'20 gru 2026 (semestr II)')+'</p>';
 }
 function dyzury(){
  return '<div class="wrap"><table class="dy"><tr><th>Nauczyciel</th><th>Dzień</th><th>Godzina</th><th>Sala</th></tr>'+
@@ -207,6 +255,7 @@ document.addEventListener("click",function(e){
  else if(t.dataset.t!==undefined){tab=+t.dataset.t;draw()}
  else if(t.dataset.k){sel[tab]=sel[tab]==t.dataset.k?null:t.dataset.k;draw()}
 });
+$("sem").onchange=function(){L=this.value=="1"?L1:L2;draw()};
 $("q").addEventListener("input",function(){txt=this.value.toLowerCase();draw()});
 
 if(U){$("un").textContent=U.imie;if(U.rola=="dyrektor")$("dir").style.display="block"}
