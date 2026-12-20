@@ -98,19 +98,19 @@ tbody tr:hover td{background:var(--soft)}
 
 <script>
 var PAGE="Spr.html";
-var MENU=[["🏠","Strona główna","startowa.html"],["📊","Oceny","oceny2.html"],["✅","Frekwencja","obecny2.html"],["📌","Uwagi","uwagi2.html"],["✉️","Wiadomości","wiadomosci.html"],["🗓️","Plan lekcji","plan3.html"],["📝","Sprawdziany i zadania","Spr.html"],["⏰","Zapowiedzi prac","sprawdziany.html"],["🔄","Zastępstwa","zast.html"],["📚","Lekcje zrealizowane","zrea.html"],["🎓","O egzaminach","egzaminy.html"],["🏫","Szkoła i nauczyciele","SIN.html"],["📸","Galeria","galeria.html"],["🌐","Strona szkoły","szkola.html"],["📏","Zasady oceniania","pzo.html"],["📄","Rozkład materiału","PLANY%20LEKCYJNE.docx"]];
+var MENU=[["🏠","Strona główna","startowa.html"],["📊","Oceny","oceny2.html"],["✅","Frekwencja","obecny2.html"],["📌","Uwagi","uwagi2.html"],["✉️","Wiadomości","wiadomosci.html"],["🗓️","Plan lekcji","plan3.html"],["📝","Sprawdziany i zadania","Spr.html"],["🔄","Zastępstwa","zast.html"],["📚","Lekcje zrealizowane","zrea.html"],["🎓","O egzaminach","egzaminy.html"],["🏫","Szkoła i nauczyciele","SIN.html"],["📸","Galeria","galeria.html"],["🌐","Strona szkoły","szkola.html"],["📏","Zasady oceniania","pzo.html"],["📄","Rozkład materiału","PLANY%20LEKCYJNE.docx"]];
 var BASE="https://kreweda.github.io/dzienniknup/";
 document.getElementById("nav").innerHTML=MENU.map(function(m){return'<a'+(m[2]==PAGE?' class="on"':'')+' href="'+BASE+m[2]+'"><i>'+m[0]+'</i>'+m[1]+'</a>'}).join("");
 
 // ====== DANE ======
 // Sprawdziany: [przedmiot, data, temat, rodzaj]
 var TESTS=[
- ["Teoretyka","14.01.2027","Minecraft, Roblox i Gry Supercelll  ","Sprawdzian"],
+ ["Teoretyka","14.01.2027","Minecraft, Roblox i Gry Supercelll  ","Sprawdzian"]
 
 ];
 // Zadania domowe: [przedmiot, data oddania, opis, status (done/pending/missed), uwagi]
 var HW=[];
-  ["Teoretyka","14.01.2027","Wykonam zadania z Windowsa i Linuxa (wysłane na mail, odeślę je na adres psiepauchkrewedkowski@gmail.com)  ","Do wykonania"],
+
 // ===================
 var ST={done:"Wykonane",pending:"Do zrobienia",missed:"Nieoddane"};
 function fill(id,rows,cols,fn){document.querySelector("#"+id+" tbody").innerHTML=rows.length?rows.map(fn).join(""):'<tr class="empty"><td colspan="'+cols+'">Brak wpisów.</td></tr>'}
