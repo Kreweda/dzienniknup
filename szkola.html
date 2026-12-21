@@ -56,6 +56,17 @@ h2{margin:0 0 14px;font-size:20px}
 .tl li{position:relative;padding:6px 0 6px 6px;font-size:15px}
 .tl li::before{content:"";position:absolute;left:-26px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--g)}
 .tl b{color:var(--a)}
+/* dzwonki */
+.tabs{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:99px;margin-bottom:12px}
+.tabs button{flex:1;border:0;border-radius:99px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--mu);background:none;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--g);color:#fff}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bl li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:var(--bg);transition:.25s}
+.bl li b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--g);color:#fff;font-size:14px}
+.bl li span{font-weight:700;font-variant-numeric:tabular-nums}
+.bl li small{margin-left:auto;color:var(--mu);font-size:12px}
+.bl li.now{outline:2px solid var(--a);background:color-mix(in srgb,var(--a) 12%,var(--bg))}
+.bstat{margin:12px 0 0;font-size:14px;color:var(--mu)}
 /* aktualności */
 .news{margin-top:22px;display:grid;gap:18px}
 .n{display:grid;grid-template-columns:78px 1fr;gap:16px}
@@ -91,7 +102,7 @@ footer b{color:#fff}
 <section id="aktualnosci">
 <div class="card rv"><h2>🗓️ Z życia szkoły</h2>
 <div class="news">
-  
+
 <article class="n"><div class="date">18<small>Grudnia </small></div><div>
 <span class="tag">2026 · Spotkanie Świąteczne 2026</span>
 <h3>Spotkanie Świąteczne Szkoły PRO - 2026</h3>
@@ -103,20 +114,19 @@ footer b{color:#fff}
 <h3>Egzaminy Próbne CKK  - grudzień 2026</h3>
 <p> W grudniu nasza szkoła przyłączyła się do egzaminów prónbnych CKK ds. Egzaminów, na wyższe stopnie. Uczniowie z powagą przystąpili do wypełnienia arkuszy, i zdali je wyśmienicie. Już po raz kolejny nasza szkoła udowadnia że, zdawalność egzaminów na wysokim poziomie, nie wzieła się z nikąd! Zapraszamy do obejrzenia krótkiej fotorelacji z przebiegu egzaminów </p>
 <a class="btn" href="https://drive.google.com/drive/folders/1pQEgM3BpSEEFCW_KbK-1cq6UujTWTm4i?usp=sharing">📸 Galeria zdjęć </a></div></article>
-  
- <article class="n"><div class="date">20<small>grudnia</small></div><div>
+
+<article class="n"><div class="date">20<small>grudnia</small></div><div>
 <span class="tag">2026 · Strona Szkoły!</span>
 <h3>Odświeżony wygląd Strony Szkoły</h3>
 <p>W grudniu odświeżyliśmy wygląd strony szkoły. Miłego korzystania!</p></div></article>
 
-  <article class="n"><div class="date">24<small>czerwca</small></div><div>
+<article class="n"><div class="date">24<small>czerwca</small></div><div>
 <span class="tag">2026 · Nominacje i zakończenie roku</span>
 <h3>Wręczenie nominacji oraz zakończenie roku szkolnego</h3>
 <p>24.06 w Biurze Premiera odbyło się wręczenie nominacji na wyższe stopnie przez Prezesa Rady Ministrów. Na stopień PLO awansowała uczennica kl. 2PLO Kitkisana Lulusiowata, która otrzymała specjalny dekret nominujący oraz gratulacje z rąk Rady Ministrów. 25.06 w auli szkoły zakończyliśmy Rok Szkolny i Pedagogiczny 2025/2026: podsumowaliśmy rok, innowacje i osiągnięcia, wręczyliśmy świadectwa z wyróżnieniem oraz stypendia Dyrektora Szkoły, wysłuchaliśmy części artystycznej i pożegnaliśmy abiturientów. Najwyższą średnią i uznanie dyrektora ZSK prof. Psiepaucha Krewedkowskiego otrzymała Kitkisana Lulusiowata z klasy 2PLO. Gratulujemy uczniom zdania klas i egzaminów, do zobaczenia we wrześniu (lub w październiku)!</p>
 <a class="btn" href="https://drive.google.com/drive/folders/1Ontd9B9TXvoASyN1D9YLxTftrBM4VVcH?usp=sharing">📸 Galeria zdjęć z obu dni</a></div></article>
 
-
-  <article class="n"><div class="date">19<small>maja</small></div><div>
+<article class="n"><div class="date">19<small>maja</small></div><div>
 <span class="tag">2026 · Egzaminy</span>
 <h3>Egzaminy na wyższe stopnie 2026</h3>
 <p>W dniach 19–21.05 odbyły się egzaminy na wyższe stopnie. Uczniowie przystąpili do testu teoretycznego, praktycznego i ustnego. Wszyscy uczniowie zdali, a średni wynik w naszej szkole to aż <span class="big">83%!!!</span> Gratulujemy!</p>
@@ -147,8 +157,8 @@ footer b{color:#fff}
 <div class="card rv" id="terminy"><h2>⏳ W najbliższym czasie</h2>
 <ul class="tl">
 <li><b>21 grudnia 2026-7 stycznia 2027</b> · Wolne w okresie świątecznym</li>
-   <li><b>11-12 styczeń 2027</b>· Egzaminy Próbne</li>
-  <li><b>18-29 styczeń 2027</b>· Praktyki Zawodowe</li>
+<li><b>11-12 styczeń 2027</b>· Egzaminy Próbne</li>
+<li><b>18-29 styczeń 2027</b>· Praktyki Zawodowe</li>
 <li><b>8-21 luty 2027</b> · Ferie zimowe</li>
 <li><b>24 - 30 marca 2027</b> · Wolne w okresie Wielkanocnym</li>
 <li><b>30 kwietnia - 4 maja 2027</b> · </li>
@@ -156,12 +166,17 @@ footer b{color:#fff}
 <li><b>27-28 Maja 2027</b> · Boże Ciało</li>
 <li><b>31 maja 2027</b> · Wyniki Egzaminów</li>
 <li><b>2 czerwca 2027</b> · Zgłoszenie chęci napisania egzaminu poprawkowego</li>
-  <li><b>8 czerwca 2027</b> · Zagrożenia</li>
+<li><b>8 czerwca 2027</b> · Zagrożenia</li>
 <li><b>14 czerwca 2027</b> · Oceny Proponowane</li>
 <li><b>18 czerwca 2027</b> · Oceny końcowe</li>
-  <li><b>23 czerwca 2027</b> · Nominacje na stopień w KPRM</li>
-  <li><b>24 czerwca 2027</b> · Zakończenie Roku szkolnego 2026/2027</li>
+<li><b>23 czerwca 2027</b> · Nominacje na stopień w KPRM</li>
+<li><b>24 czerwca 2027</b> · Zakończenie Roku szkolnego 2026/2027</li>
 </ul></div>
+
+<div class="card rv" id="dzwonki"><h2>🔔 Godziny dzwonków</h2>
+<div class="tabs"><button class="on" data-t="n">Normalne</button><button data-t="s">Skrócone</button></div>
+<ul class="bl" id="bl"></ul>
+<p class="bstat" id="bstat"></p></div>
 
 <div class="card rv"><h2>📚 Sprawy szkolne</h2><div class="links">
 <a href="wyniki.html"><i>🧪</i>Autonomiczny System Egzaminacyjny (ASE)</a>
@@ -177,7 +192,6 @@ footer b{color:#fff}
 <a href="https://www.wikipedia.org/"><img src="wikipedia.png" alt="Wikipedia"></a>
 <a href="http://mail.google.com/mail?hl=pl"><img src="e-mail.jpg" alt="Gmail"></a>
 <a href="szkola.html"><img src="sp.jpg" alt="Szkoła"></a>
-<a href="dzw.png"><img src="OIP.jpg" alt="Rozkład dzwonków"></a>
 </div></div>
 </aside>
 </main>
@@ -203,6 +217,25 @@ document.querySelectorAll(".dots button").forEach(function(b){b.onclick=function
 var sp="fiolet";try{sp=localStorage.getItem("szkolaPal")||"fiolet"}catch(e){}pal(sp);
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.1});
 document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
+
+// ====== DZWONKI ======
+var DZW={
+ n:[["16:10","16:35"],["16:40","17:05"],["17:10","17:35"],["17:40","18:05"]],
+ s:[["16:00","16:15"],["16:20","16:35"],["16:40","16:55"],["17:00","17:15"]]
+},dt="n";
+function mn(t){var p=t.split(":");return +p[0]*60+ +p[1]}
+function bells(){
+ var L=DZW[dt],d=new Date(),now=d.getHours()*60+d.getMinutes(),cur=-1,nxt=-1;
+ L.forEach(function(x,i){if(now>=mn(x[0])&&now<mn(x[1]))cur=i;else if(nxt<0&&now<mn(x[0]))nxt=i});
+ document.getElementById("bl").innerHTML=L.map(function(x,i){
+  return'<li'+(i==cur?' class="now"':'')+'><b>'+(i+1)+'</b><span>'+x[0]+' – '+x[1]+'</span><small>'+(mn(x[1])-mn(x[0]))+' min</small></li>'}).join("");
+ var s=cur>=0?"Trwa lekcja "+(cur+1)+" – do końca "+(mn(L[cur][1])-now)+" min.":
+  nxt>=0?"Następna lekcja: "+(nxt+1)+" o "+L[nxt][0]+".":"Na dziś lekcje zakończone.";
+ document.getElementById("bstat").textContent=s;
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
+ dt=b.dataset.t;document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x==b)});bells()}});
+bells();setInterval(bells,30000);
 </script>
 </body>
 </html>
